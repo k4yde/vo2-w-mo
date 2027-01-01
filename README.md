@@ -2,7 +2,7 @@
 
 **Kay de la Haye** · [kay.delahaye.contact@gmail.com](mailto:kay.delahaye.contact@gmail.com) · Preprint · 1 January 2027
 
-[Read the paper and Supplemental Material (PDF)](Similar%20single-bond%20force%20responses%20in%20W-%20and%20Mo-doped%20VO%E2%82%82%20%E2%80%94%20How%20cancellation%20amplifies%20small%20differences.pdf)
+[Abstract](https://k4yde.github.io/vo2-w-mo/) · [Read the paper and Supplemental Material (PDF)](Similar%20single-bond%20force%20responses%20in%20W-%20and%20Mo-doped%20VO%E2%82%82%20%E2%80%94%20How%20cancellation%20amplifies%20small%20differences.pdf)
 
 ## Citation
 
