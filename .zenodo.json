@@ -1,0 +1,13 @@
+{
+  "title": "Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences",
+  "creators": [
+    {
+      "name": "de la Haye, Kay"
+    }
+  ],
+  "description": "<p>This release contains the preprint and Supplemental Material in one PDF, the numerical records, and eight Python scripts for checking selected force comparisons in W- and Mo-doped VO₂. The scripts use stored results from electronic-structure calculations. The README links the scripts to the corresponding tables and figures.</p><p>The MIT License applies only to the eight Python scripts in data/. The preprint, Supplemental Material, figures, electronic tables and numerical data are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>",
+  "upload_type": "software",
+  "license": "other-open",
+  "access_right": "open",
+  "language": "eng"
+}

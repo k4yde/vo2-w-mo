@@ -4,6 +4,15 @@
 
 [Read the paper and Supplemental Material (PDF)](Similar%20single-bond%20force%20responses%20in%20W-%20and%20Mo-doped%20VO%E2%82%82%20%E2%80%94%20How%20cancellation%20amplifies%20small%20differences.pdf)
 
+## Licenses
+
+Copyright © 2027 Kay de la Haye.
+
+- The eight Python scripts (`data/*.py`) are licensed under the [MIT License](LICENSES/MIT.txt).
+- The preprint, Supplemental Material, figures, electronic tables and numerical data are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+If you use these results in your research, please cite the preprint and the release you used.
+
 ## Data and code availability
 
 The [data directory](data/) contains numerical records and eight Python scripts for checking selected force comparisons in the paper. The checks use stored results from the electronic-structure calculations. The archive does not rerun Quantum ESPRESSO or include its source, patches, pseudopotentials or restart files. The density maps in Section S8 and convergence to the original electronic states are outside the scope of these checks.
