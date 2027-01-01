@@ -1,0 +1,5 @@
+Group,Orbitals,Cosine,Norm ratio,Squared error (%)
+Six O,2p,0.951774,1.158884,13.7020
+Six O,2p + 2s,0.992686,0.797298,5.2751
+Ten V,2p,0.946899,0.989057,10.5159
+Ten V,2p + 2s,0.990084,0.913700,2.5567

@@ -1,0 +1,7 @@
+Estimate,Cosine,Norm ratio,Squared error (%)
+Hopping,0.98147,0.50262,26.60074
+Mean d level,0.97217,0.64535,16.16890
+Sum,0.99425,1.12719,2.91477
+Residual d level,0.94139,0.90887,11.48378
+Hopping + residual d,0.97913,1.37766,20.01278
+2 × mean weights,0.98876,1.02267,2.34990

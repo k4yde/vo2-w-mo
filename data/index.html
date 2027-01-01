@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research data · W- and Mo-doped VO₂ · Kay de la Haye</title>
+  <meta name="description" content="Explore cancellation in single-bond force responses for W- and Mo-doped VO₂. Compare response directions and magnitudes and download the data for sections 3.1–3.6.">
+  <link rel="canonical" href="https://k4yde.github.io/vo2-w-mo/data/">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="explore.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">VO₂ <span>/</span> W &amp; Mo</a>
+  <nav aria-label="Paper">
+    <a href="../">Abstract</a>
+    <a href="../vo2-w-mo.pdf">Paper <span>↗</span></a>
+    <a href="https://github.com/k4yde/vo2-w-mo">GitHub <span>↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="title">
+    <h1>Research data</h1>
+    <a href="#results">Tables by section ↓</a>
+  </div>
+  <p class="subtitle">Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences</p>
+  <p role="status" id="loading">Loading force data…</p>
+  <noscript>JavaScript is required for the interactive figure. <a href="https://github.com/k4yde/vo2-w-mo/tree/main/data">Read the original tables on GitHub.</a></noscript>
+  <section class="experiment" aria-labelledby="figure" hidden>
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Interactive figure <span> / </span> S6.1</div>
+        <h2 id="figure">How much survives cancellation?</h2>
+      </div>
+      <label class="sites">V sites
+        <select id="sites">
+          <option value="10">10 shared V</option>
+          <option value="9">9 without dimer partner</option>
+          <option value="31">All 31 V</option>
+        </select>
+      </label>
+    </div>
+    <p class="lead">The W target and hopping weights stay fixed. Select a row to see how replacing the magnitude or direction of each W response with its Mo counterpart changes the sum.</p>
+    <div class="legend">
+      <span><b class="near">⟶</b> Nearest V pair</span>
+      <span><b class="other">⟵</b> Other V sites</span>
+      <span><b>●</b> Signed sum</span>
+    </div>
+    <div id="plot" aria-label="Contributions along the projected W target">
+      <div class="chartgrid axes">
+        <span>Responses</span>
+        <div id="scale"></div>
+        <span>Sum</span><span>Norm ratio</span><span>Cosine</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+    <div id="equation" aria-live="polite" aria-atomic="true"></div>
+    <div class="controls">
+      <div class="tools">
+        <strong>Bond contributions</strong>
+        <span id="included"></span>
+        <button type="button" id="reset">↺ Reset</button>
+      </div>
+      <div class="filters">
+        <div role="group" aria-label="Orbital presets" id="presets">
+          <button data-preset="both">All 12</button>
+          <button data-preset="p">2p only</button>
+          <button data-preset="s">2s only</button>
+          <button data-preset="none">Clear</button>
+        </div>
+        <div id="bonds" role="group" aria-label="Include individual oxygen orbitals"></div>
+      </div>
+      <p class="hint">Toggle any orbital above, or select an oxygen label to isolate that bond. Reset restores Fig. S6.1.</p>
+    </div>
+    <details id="breakdown">
+      <summary>See the contributions bond by bond</summary>
+      <div class="scroll" id="terms" tabindex="0"></div>
+      <p class="hint">The pair lists the two closest V sites to each oxygen. Site 88 is the dimer partner. Only sites in the selected group contribute. Values include the W hopping weights.</p>
+    </details>
+    <details>
+      <summary>How to read the figure</summary>
+      <p>The target <i>y</i> is half the difference between the W800 residual forces for the two signs of the added hopping, after removing the component along the uniform d-level response. Its coordinate on the horizontal axis is 1.</p>
+      <p>For each of the twelve responses we separate the two V sites closest to that oxygen from the other V sites before projection. The arrows show their signed contributions along <i>y</i>. A leftward arrow subtracts from the preceding contribution. Both arrows can change direction for a subset of terms.</p>
+      <p>For the projected weighted sum <i>p</i>, the signed sum is <i>p</i> · <i>y</i> / ‖<i>y</i>‖². The norm ratio is ‖<i>p</i>‖ / ‖<i>y</i>‖. Their relation is <strong>signed sum = norm ratio × cosine</strong>. All quantities are dimensionless. Totals use unrounded values.</p>
+      <p>The exchange uses each response vector over the selected V sites before projection. With ten V sites and all twelve terms, the chart reproduces Fig. S6.1. Selecting a subset changes the reconstruction only. The target and the remaining weights stay fixed. These are partial sums of stored responses, not new electronic-structure calculations.</p>
+      <p>In the JSON file, each group lists the V sites in Cartesian triple order. The twelve terms follow the oxygen list, first 2p then 2s. For each case, the first two numbers give the signed pair and other-site contributions. The remaining entries give the projected weighted vector divided by the target norm.</p>
+    </details>
+    <div class="resources">
+      <button class="download" id="save">Download current view ↓</button>
+      <a href="https://github.com/k4yde/vo2-w-mo/blob/main/data/cancellation.py">Analysis script ↗</a>
+      <a href="records.json" download>Figure data (JSON)</a>
+    </div>
+  </section>
+  <section id="results" hidden>
+    <div class="eyebrow">Main text <span>/</span> §§3.1–3.6</div>
+    <h2>Tables by section</h2>
+    <div class="directory">
+      <nav id="sections" aria-label="Results sections"></nav>
+      <div id="panel">
+        <h3 id="table-title"></h3>
+        <p id="description"></p>
+        <div id="values" class="scroll" tabindex="0"></div>
+        <div id="table-links" class="resources"></div>
+        <p class="hint" id="units"></p>
+      </div>
+    </div>
+    <p class="glossary">Cosine compares the directions of two vectors. Norm ratio divides the predicted magnitude by the target magnitude. Squared error (%) is 100 × ‖<i>p</i> − <i>y</i>‖² / ‖<i>y</i>‖².</p>
+  </section>
+  <aside>
+    <h2>Source files</h2>
+    <p>The tables summarise selected comparisons from the preprint. The archive includes the numerical records and eight Python scripts for checking them with NumPy.</p>
+    <div class="resources">
+      <a href="https://github.com/k4yde/vo2-w-mo/tree/main/data">All data and scripts ↗</a>
+      <a href="https://github.com/k4yde/vo2-w-mo#run-the-checks">Reproduction guide ↗</a>
+      <a href="https://doi.org/10.5281/zenodo.25860006">Zenodo archive ↗</a>
+    </div>
+  </aside>
+</main>
+<footer>© 2027 Kay de la Haye · <a href="https://creativecommons.org/licenses/by/4.0/">Data under CC BY 4.0</a> · <a href="../">Back to the paper ↑</a></footer>
+</body>
+</html>
