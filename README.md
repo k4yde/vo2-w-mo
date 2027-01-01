@@ -4,14 +4,18 @@
 
 [Read the paper and Supplemental Material (PDF)](Similar%20single-bond%20force%20responses%20in%20W-%20and%20Mo-doped%20VO%E2%82%82%20%E2%80%94%20How%20cancellation%20amplifies%20small%20differences.pdf)
 
+## Citation
+
+de la Haye, K. (2027). *Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences* (v1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25860006](https://doi.org/10.5281/zenodo.25860006)
+
+This DOI identifies the preprint and its accompanying data and analysis scripts. Use **Cite this repository** to copy the citation in APA or BibTeX format.
+
 ## Licenses
 
 Copyright © 2027 Kay de la Haye.
 
 - The eight Python scripts (`data/*.py`) are licensed under the [MIT License](LICENSES/MIT.txt).
 - The preprint, Supplemental Material, figures, electronic tables and numerical data are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-
-If you use these results in your research, please cite the preprint and the release you used.
 
 ## Data and code availability
 

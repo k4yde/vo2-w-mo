@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the paper, data or analysis scripts."
+title: "Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences"
+authors:
+  - family-names: "de la Haye"
+    given-names: "Kay"
+repository-code: "https://github.com/k4yde/vo2-w-mo"
+version: "v1.0.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25860006"
+preferred-citation:
+  type: generic
+  status: preprint
+  authors:
+    - family-names: "de la Haye"
+      given-names: "Kay"
+  title: "Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences"
+  publisher:
+    name: "Zenodo"
+  year: 2027
+  date-published: "2027-01-01"
+  version: "v1.0.0"
+  doi: "10.5281/zenodo.25860006"
+  url: "https://doi.org/10.5281/zenodo.25860006"
+  notes: "Preprint"
