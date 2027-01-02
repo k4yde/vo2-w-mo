@@ -4,18 +4,28 @@
 
 [Abstract](https://k4yde.github.io/vo2-w-mo/) · [Read the paper and Supplemental Material (PDF)](Similar%20single-bond%20force%20responses%20in%20W-%20and%20Mo-doped%20VO%E2%82%82%20%E2%80%94%20How%20cancellation%20amplifies%20small%20differences.pdf)
 
+## Reproduce the force comparisons
+
+**v1.1.0** adds the electronic matrices and calculation inputs behind the original preprint. [Download the full ZIP](https://github.com/k4yde/vo2-w-mo/archive/refs/tags/v1.1.0.zip) and extract it. With Python 3.11 or later and NumPy installed, run this command from the extracted folder.
+
+```sh
+python -B repro/check.py
+```
+
+The check derives 36 weights from the Mo and W electronic blocks before reading the force tables. It then uses those weights with the stored forces to reproduce the cancellation in Table S6.7 and the W–Mo comparison in Section 3.6. [See the steps, file formats and limits](repro/README.md) or [explore the research data](https://k4yde.github.io/vo2-w-mo/data/).
+
 ## Citation
 
 de la Haye, K. (2027). *Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences* (v1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25860006](https://doi.org/10.5281/zenodo.25860006)
 
-This DOI identifies the preprint and its accompanying data and analysis scripts. Use **Cite this repository** to copy the citation in APA or BibTeX format.
+This DOI identifies the original preprint archive. Use **Cite this repository** for the paper. For the expanded data and code, specify [v1.1.0](https://github.com/k4yde/vo2-w-mo/releases/tag/v1.1.0) and see [all versions on Zenodo](https://doi.org/10.5281/zenodo.25860005).
 
 ## Licenses
 
 Copyright © 2027 Kay de la Haye.
 
-- The eight Python scripts (`data/*.py`) are licensed under the [MIT License](LICENSES/MIT.txt).
-- The preprint, Supplemental Material, figures, electronic tables and numerical data are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- The Python scripts in `data/` and `repro/` are licensed under the [MIT License](LICENSES/MIT.txt).
+- The preprint, Supplemental Material, figures, electronic tables, numerical data, input files and documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 ## Data and code availability
 

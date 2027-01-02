@@ -1,0 +1,4 @@
+repro/inputs/** -text
+repro/W/** -text
+repro/blocks/** -text
+repro/levels/** -text

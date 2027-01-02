@@ -5,9 +5,9 @@ authors:
   - family-names: "de la Haye"
     given-names: "Kay"
 repository-code: "https://github.com/k4yde/vo2-w-mo"
-version: "v1.0.0"
-date-released: "2027-01-01"
-doi: "10.5281/zenodo.25860006"
+version: "v1.1.0"
+date-released: "2027-01-02"
+doi: "10.5281/zenodo.25860005"
 preferred-citation:
   type: generic
   status: preprint

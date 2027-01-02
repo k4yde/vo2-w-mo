@@ -5,7 +5,8 @@
       "name": "de la Haye, Kay"
     }
   ],
-  "description": "<p>This release contains the preprint and Supplemental Material in one PDF, the numerical records, and eight Python scripts for checking selected force comparisons in W- and Mo-doped VO₂. The scripts use stored results from electronic-structure calculations. The README links the scripts to the corresponding tables and figures.</p><p>The MIT License applies only to the eight Python scripts in data/. The preprint, Supplemental Material, figures, electronic tables and numerical data are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>",
+  "description": "<p>This preprint compares the local forces induced by tungsten doping and molybdenum doping in monoclinic vanadium dioxide (VO2). It explores how cancellation amplifies small differences in the force responses of W- and Mo-doped VO2.</p><p>Version 1.1.0 expands the reproducibility material for the same paper. It includes the preprint and Supplemental Material in one PDF, 46 calculation inputs, selected Hamiltonian and orbital overlap blocks, perturbations, force components and Python scripts. Run python -B repro/check.py to derive 36 weights and use them with stored forces to check the reported comparisons. This replay does not repeat the self-consistent electronic-structure calculations.</p><p>The MIT License covers the Python scripts. Creative Commons Attribution 4.0 International (CC BY 4.0) covers the paper, Supplemental Material, figures, tables, data, input files and documentation.</p>",
+  "keywords": ["VO2", "vanadium dioxide", "tungsten doping", "molybdenum doping", "doped VO2"],
   "upload_type": "publication",
   "publication_type": "preprint",
   "references": [
