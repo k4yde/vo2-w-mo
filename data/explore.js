@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const repo = 'https://github.com/k4yde/vo2-w-mo/blob/main/data/';
+const repo = 'https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/data/';
 const sections = [
   ['distortions', 'Local distortions', 'W − Mo force components',
    'The signs give the ordering along each distortion. The final three columns compare the full substitution forces relative to pristine VO₂.',
@@ -46,7 +46,9 @@ function table([columns, ...values], title) {
 }
 
 function chooseTable() {
-  const idx = Math.max(0, sections.findIndex(s => '#' + s[0] === location.hash));
+  const match = sections.findIndex(s => '#' + s[0] === location.hash);
+  if (match < 0 && $('table-title').textContent) return;
+  const idx = Math.max(0, match);
   const [key, , title, desc, units, source, script] = sections[idx];
   $('table-title').textContent = title;
   $('description').textContent = desc;
@@ -69,9 +71,17 @@ function setupTables() {
     $('sections').append(link);
   });
   chooseTable();
-  window.addEventListener('hashchange', chooseTable);
   $('results').hidden = false;
-  if (location.hash === '#results' || sections.some(s => '#' + s[0] === location.hash)) {
+  navigate();
+}
+
+function navigate() {
+  if (location.hash === '#weights' || location.hash === '#reproduce') {
+    if (location.hash === '#weights') $('weights').open = true;
+    $(location.hash.slice(1)).scrollIntoView();
+  } else if (!$('results').hidden &&
+             (location.hash === '#results' || sections.some(s => '#' + s[0] === location.hash))) {
+    chooseTable();
     $('results').scrollIntoView();
   }
 }
@@ -224,6 +234,11 @@ async function start() {
   document.querySelector('.experiment').hidden = false;
   setupTables();
 }
+window.addEventListener('hashchange', navigate);
+for (const link of document.querySelectorAll('a[href="#weights"]')) {
+  link.addEventListener('click', () => { $('weights').open = true; });
+}
+if (location.hash === '#weights') $('weights').open = true;
 start().catch(() => {
   $('loading').hidden = false;
   $('loading').textContent = 'Could not load the interactive data. Reload this page or use the source files below.';
