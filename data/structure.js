@@ -3,7 +3,7 @@
 // Tables S1 and S4 and the u34_W800 / u34_Mo800 SCF inputs, release v1.1.0.
 // One-based site, fractional coordinates, nearest local periodic image.
 // The V images are relative to the same dopant as their bridging oxygens.
-function makeStructure(data, isolate) {
+function makeStructure(data, isolate, vectors) {
   const cell = [[11.486, 0, 0], [0, 9.034, 0], [-5.791785939, 0, 9.056363268]];
   const sites = [
     [1, [0.121, 0.4875, 0.0125], [0, 0, 0]],
@@ -46,6 +46,12 @@ function makeStructure(data, isolate) {
   let hover = null;
   let drag = null;
   let width, height, frame;
+  let basis, arrows = [];
+
+  // Positions and Cartesian force vectors use exactly the same camera.
+  function view(v) {
+    return [0, 1, 2].map(j => v.reduce((s, x, i) => s + x * basis[i][j], 0));
+  }
 
   // Orthonormal rotations preserve all bond lengths. Positive z faces the viewer.
   function rotate(a, b, angle) {
@@ -62,21 +68,21 @@ function makeStructure(data, isolate) {
 
   function reset() {
     hover = null;
-    for (const a of atoms.values()) a.view = turn(a.xyz, -4, 78, 21);
+    basis = [[1,0,0], [0,1,0], [0,0,1]].map(v => turn(v, -4, 78, 21));
     draw();
   }
 
   function spin(dx, dy) {
     // Rotate about the screen axes, even after changing the viewing angle.
-    for (const a of atoms.values()) a.view = turn(a.view, dx, dy);
+    basis = basis.map(v => turn(v, dx, dy));
     draw();
   }
 
   function project(atom, scale) {
-    const [x, y, z] = atom.view;
+    const [x, y, z] = view(atom.xyz);
     const radius = {M: 20, O: 12, V: 8.7}[atom.type];
     Object.assign(atom, {x: width / 2 + x * scale, y: height / 2 - y * scale,
-      z: z * scale, r: radius * Math.min(1.08, scale / 36) * (1 + z * 0.024)});
+      z: z * scale, r: radius * Math.max(.60, Math.min(1.12, scale / 36)) * (1 + z * 0.024)});
   }
 
   function line(a, b, colour, size) {
@@ -125,7 +131,7 @@ function makeStructure(data, isolate) {
         if (x < w/2 + 2 || x > width - w/2 - 2 || y < h/2 + 2 || y > height - h/2 - 2) continue;
         let score = i + 9*step;
         for (const box of boxes) {
-          if (Math.abs(x-box.x) < (w+box.w)/2 + 2 && Math.abs(y-box.y) < (h+box.h)/2 + 2) score += 1000;
+          if (Math.abs(x-box.x) < (w+box.w)/2 + 2 && Math.abs(y-box.y) < (h+box.h)/2 + 2) score += box.cost || 1000;
         }
         for (const p of atoms.values()) {
           if (Math.hypot(Math.max(0, Math.abs(p.x-x) - w/2),
@@ -154,8 +160,10 @@ function makeStructure(data, isolate) {
   function paint() {
     if (!width || !height) return;
     ctx.clearRect(0, 0, width, height);
-    const scale = Math.min(width - 44, height - 28) / 7.45;
+    const radius = Math.min(width, height) / 2 - 10;
+    const scale = radius / (atoms.size > 17 ? 8.2 : arrowsEnabled() ? 4.48 : 3.95);
     for (const a of atoms.values()) project(a, scale);
+    arrows = vectors?.layout(atoms, view, radius, scale) || [];
     const focus = hover || (included.size === 1 ? [...included][0] : null);
     const pair = neighbours.get(focus) || [];
     const centre = atoms.get(1);
@@ -184,6 +192,12 @@ function makeStructure(data, isolate) {
     }
     layers.sort((a,b) => a.z - b.z).forEach(item => item.draw());
     const boxes = [];
+    for (const arrow of arrows) {
+      drawVector(ctx, arrow);
+      for (const t of [.4, .7, 1]) {
+        boxes.push({x:arrow.x + arrow.dx*t, y:arrow.y + arrow.dy*t, w:8, h:8, cost:65});
+      }
+    }
     ctx.font = 'bold 12px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -196,10 +210,11 @@ function makeStructure(data, isolate) {
       tag.classList.toggle('highlight', o.id === focus);
       tag.classList.toggle('dim', !included.has(o.id) && o.id !== focus);
     }
-    for (const id of pair) {
+    const marked = arrows.find(a => a.marked)?.id;
+    for (const id of new Set(marked ? [marked, ...pair] : pair)) {
       const a = atoms.get(id);
       const point = place(a, 32, 18, boxes);
-      const colour = group.has(id) ? '#065b50' : '#738581';
+      const colour = id === marked ? '#87145d' : group.has(id) ? '#065b50' : '#738581';
       leader(a, point, colour);
       ctx.fillStyle = '#f6faf8';
       ctx.fillRect(point.x - 16, point.y - 9, 32, 18);
@@ -231,21 +246,28 @@ function makeStructure(data, isolate) {
     }
   }
 
+  function arrowsEnabled() {
+    return vectors && el('field').value !== 'off';
+  }
   function pick(e) {
     const rect = canvas.getBoundingClientRect();
     const distance = a => Math.hypot(a.x - e.clientX + rect.left, a.y - e.clientY + rect.top);
-    return oxygens.filter(a => distance(a) <= a.r + 5)
+    return [...atoms.values()].filter(a =>
+      (a.type === 'O' || (a.type === 'V' && arrowsEnabled() && group.has(a.id))) &&
+      distance(a) <= a.r + 5)
       .sort((a, b) => distance(a) - distance(b) || b.z - a.z)[0]?.id || null;
   }
   function preview(id) {
-    if (hover === id) return;
-    hover = id;
     canvas.style.cursor = id ? 'pointer' : 'grab';
+    const oxygen = atoms.get(id)?.type === 'O' ? id : null;
+    if (hover === oxygen) return;
+    hover = oxygen;
     draw();
   }
   function select(id) {
     preview(null);
-    isolate(id);
+    if (atoms.get(id).type === 'V') vectors.inspect(id);
+    else isolate(id);
   }
 
   const table = document.createElement('table');
@@ -327,10 +349,16 @@ function makeStructure(data, isolate) {
   resize.observe(canvas);
   reset();
   return {
-    reset,
+    reset, draw,
     update(active, ids) {
       included = new Set([...active].map(i => data.oxygen[i % 6]));
       group = new Set(ids);
+      if (vectors) {
+        for (const [id, atom] of atoms) if (atom.extra && !group.has(id)) atoms.delete(id);
+        for (const id of ids) {
+          if (!atoms.has(id)) atoms.set(id, {id, type:'V', extra:true, xyz:vectors.positions[id].position});
+        }
+      }
       for (const [id, tag] of buttons) {
         const only = included.size === 1 && included.has(id);
         tag.setAttribute('aria-pressed', String(only));

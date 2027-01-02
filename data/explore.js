@@ -38,6 +38,7 @@ let selected = 0;
 let records;
 let results;
 let structure;
+let vectors;
 const active = new Set();
 
 function table([columns, ...values], title) {
@@ -77,8 +78,8 @@ function setupTables() {
 }
 
 function navigate() {
-  if (location.hash === '#weights' || location.hash === '#reproduce') {
-    if (location.hash === '#weights') $('weights').open = true;
+  if (['#weights', '#vectors', '#reproduce'].includes(location.hash)) {
+    if (location.hash !== '#reproduce') $(location.hash.slice(1)).open = true;
     $(location.hash.slice(1)).scrollIntoView();
   } else if (!$('results').hidden &&
              (location.hash === '#results' || sections.some(s => '#' + s[0] === location.hash))) {
@@ -96,7 +97,7 @@ function sumTerms(group, variant) {
   }
   const near = values[0], other = values[1], sum = near + other;
   const ratio = Math.hypot(...values.subarray(2));
-  return {near, other, sum, ratio, cosine: ratio ? sum / ratio : null};
+  return {near, other, sum, ratio, cosine: ratio ? sum / ratio : null, xyz: values.subarray(2)};
 }
 
 function preset(test) {
@@ -139,6 +140,7 @@ function setupControls() {
   $('sites').onchange = render;
   $('reset').onclick = () => {
     structure?.reset();
+    vectors?.reset();
     selected = 0;
     $('sites').value = '10';
     preset(sets.both);
@@ -188,8 +190,9 @@ function drawChart() {
 
 function render() {
   const group = records.groups[$('sites').value];
-  structure?.update(active, group.sites);
   results = names.map((_, i) => sumTerms(group, i));
+  vectors?.update(group.sites, results.map(r => r.xyz), selected, names[selected], active);
+  structure?.update(active, group.sites);
   drawChart();
   const r = results[selected];
   $('equation').innerHTML = '<strong>' + names[selected] + '</strong><span><b class="near">' +
@@ -224,11 +227,15 @@ function download() {
   const rows = [['W_target_V_count', 'included_terms', 'responses', 'nearest_pair', 'other_V',
                  'signed_sum', 'norm_ratio', 'cosine']];
   results.forEach((r, i) => rows.push([n, included, records.cases[i], r.near, r.other, r.sum, r.ratio, r.cosine]));
+  saveRows(rows, 'W800-V' + n + '-' + active.size + '-terms.csv');
+}
+
+function saveRows(rows, filename) {
   const csv = rows.map(row => row.join(',')).join('\r\n') + '\r\n';
   const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'W800-V' + n + '-' + active.size + '-terms.csv';
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
@@ -237,8 +244,18 @@ async function start() {
   const response = await fetch('records.json');
   if (!response.ok) throw Error('Data unavailable');
   records = await response.json();
+  if (typeof makeVectors === 'function') {
+    try {
+      const field = await fetch('force-vectors.json');
+      if (!field.ok) throw Error('Force vectors unavailable');
+      vectors = makeVectors(await field.json(), records, () => structure?.draw());
+    } catch (error) {
+      $('model-help').prepend('Force arrows are unavailable. Reload to try again. ');
+      console.error(error);
+    }
+  }
   if (typeof makeStructure === 'function') {
-    structure = makeStructure(records, isolateOxygen);
+    structure = makeStructure(records, isolateOxygen, vectors);
   }
   setupControls();
   $('loading').hidden = true;
@@ -246,8 +263,8 @@ async function start() {
   setupTables();
 }
 window.addEventListener('hashchange', navigate);
-for (const link of document.querySelectorAll('a[href="#weights"]')) {
-  link.addEventListener('click', () => { $('weights').open = true; });
+for (const link of document.querySelectorAll('a[href="#weights"], a[href="#vectors"]')) {
+  link.addEventListener('click', () => { $(link.hash.slice(1)).open = true; });
 }
 if (location.hash === '#weights') $('weights').open = true;
 start().catch(() => {

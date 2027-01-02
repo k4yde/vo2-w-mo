@@ -6,9 +6,10 @@
   <title>Research data · W- and Mo-doped VO₂ · Kay de la Haye</title>
   <meta name="description" content="Explore force cancellation in W- and Mo-doped VO₂, download the data for §§3.1–3.6 and reproduce the force comparisons from saved electronic matrices with v1.1.0.">
   <link rel="canonical" href="https://k4yde.github.io/vo2-w-mo/data/">
-  <link rel="stylesheet" href="style.css?v=crystal1">
-  <script defer src="structure.js?v=crystal1"></script>
-  <script defer src="explore.js?v=crystal1"></script>
+  <link rel="stylesheet" href="style.css?v=vectors1">
+  <script defer src="vectors.js?v=vectors1"></script>
+  <script defer src="structure.js?v=vectors1"></script>
+  <script defer src="explore.js?v=vectors1"></script>
 </head>
 <body>
 <header>
@@ -44,19 +45,35 @@
         </select>
       </label>
     </div>
-    <p class="lead figure-intro">Drag to rotate the structure. Select an oxygen to isolate its 2p and 2s contributions. Compare rows to exchange W and Mo response magnitudes or directions while keeping the W target and weights fixed.</p>
+    <p class="lead figure-intro">Drag to rotate. Select an oxygen to isolate its 2p and 2s contributions, or a V atom to read its force vector. Choose a row to compare W and Mo responses with the W target and weights held fixed.</p>
     <div class="comparison">
     <section id="structure" aria-label="Local structure around the dopant" hidden>
       <div class="structure-head">
         <strong>Local structure</strong>
         <button type="button" id="home-view">↺ Reset view</button>
       </div>
+      <label class="arrow-controls" hidden>Arrows
+        <select id="field">
+          <option value="sum">Reconstructed response</option>
+          <option value="target">W target response</option>
+          <option value="W">W800 total force</option>
+          <option value="Mo">Mo800 total force</option>
+          <option value="off">Hide arrows</option>
+        </select>
+      </label>
       <div id="model">
         <canvas id="crystal" tabindex="0" aria-label="Rotate the local structure with the arrow keys. Home resets the view. Select oxygen sites using the labelled buttons." aria-describedby="model-help"></canvas>
         <div id="atom-labels"></div>
       </div>
       <div class="atom-key">
         <span class="metal">W / Mo</span><span class="oxygen">Oxygen</span><span class="vanadium">Vanadium</span>
+      </div>
+      <div id="vector-card" hidden>
+        <div class="vector-head">
+          <label>Site <select id="probe" aria-label="Inspect V atom"></select></label>
+          <span class="ruler"><i id="scale-bar"></i><span id="scale-label"></span></span>
+        </div>
+        <div id="components" aria-live="polite" aria-atomic="true"></div>
       </div>
       <div id="site-info" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
     </section>
@@ -75,6 +92,11 @@
       <div id="rows"></div>
     </div>
     <div id="equation" aria-live="polite" aria-atomic="true"></div>
+    <div id="arrow-note" hidden>
+      <strong id="field-name"></strong>
+      <p id="field-description"></p>
+      <a href="#vectors">All V vectors and CSV ↓</a>
+    </div>
     </div>
     </div>
     <p class="hint" id="model-help">O9 is the oxygen at site 9 in the 96-atom cell. The gold atom at site 1 is W or Mo in separate calculations with the same starting geometry.</p>
@@ -95,11 +117,22 @@
       </div>
       <p class="hint">Toggle individual orbitals or choose an O label for both. All 12 restores all six bonds. Reset restores Fig. S6.1 and the starting view.</p>
     </div>
+    <details id="vectors" hidden>
+      <summary>Force vectors by V site</summary>
+      <p id="vector-caption"></p>
+      <div id="vector-table" class="scroll" tabindex="0"></div>
+      <div class="resources"><button type="button" class="download" id="save-vectors">Download vectors (CSV) ↓</button>
+        <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/data/cancellation.py">Projection and exchange ↗</a>
+        <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/data/forces.csv">Total forces ↗</a>
+      </div>
+      <p>All components use the original Cartesian axes in eV/Å. The four reconstruction rows share a scale for a given selection of sites and orbitals. The two total-force views share a separate scale. Arrows appear shorter when viewed end-on. A dot in a circle points towards you and a cross points away.</p>
+      <p>The reconstructed response is the selected weighted sum after removing the uniform d-level component. The W target is the projected half-difference of the two W residual forces. Both projections use the full selected V group. The W800 and Mo800 total forces are the unperturbed, fixed-geometry values at 800 electrons and U = 3.4 eV, including the Hubbard term.</p>
+    </details>
     <details id="site-guide">
       <summary>Which oxygen is which?</summary>
       <p>Distances are measured from the dopant in the fixed M1 structure. O9 and O42 are the two apical sites. O68 and O29 both connect to the dimer partner, V88. Select a site below to see its contribution.</p>
       <div id="site-table" class="scroll" tabindex="0"></div>
-      <p class="hint">The model shows the six closest oxygen atoms and their ten distinct V neighbours. The 31-site sum includes 21 more V atoms outside this view. The nine-site sum excludes V88. Sphere sizes are illustrative.</p>
+      <p class="hint">The six closest oxygen atoms have ten distinct V neighbours. The 31-site view adds 21 V atoms in their nearest periodic images around site 1. Only the local bonds are drawn. The nine-site sum excludes V88. Sphere sizes are illustrative.</p>
       <div class="resources">
         <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/data/S1-structure.md">Cell and atom labels · Tables S1 and S4 ↗</a>
         <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/repro/inputs/u34_W800/scf.in">W coordinates ↗</a>
