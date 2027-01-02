@@ -161,7 +161,7 @@ function makeStructure(data, isolate, vectors) {
     if (!width || !height) return;
     ctx.clearRect(0, 0, width, height);
     const radius = Math.min(width, height) / 2 - 10;
-    const scale = radius / (atoms.size > 17 ? 8.2 : arrowsEnabled() ? 4.48 : 3.95);
+    const scale = radius / (atoms.size > 17 ? 8.2 : arrowsEnabled() ? 4.85 : 3.95);
     for (const a of atoms.values()) project(a, scale);
     arrows = vectors?.layout(atoms, view, radius, scale) || [];
     const focus = hover || (included.size === 1 ? [...included][0] : null);
