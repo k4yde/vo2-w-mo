@@ -37,6 +37,7 @@ const label = i => i < 6 ? '2p' : '2s';
 let selected = 0;
 let records;
 let results;
+let structure;
 const active = new Set();
 
 function table([columns, ...values], title) {
@@ -104,13 +105,18 @@ function preset(test) {
   render();
 }
 
+function isolateOxygen(id) {
+  const i = records.oxygen.indexOf(id);
+  preset(j => j % 6 === i);
+}
+
 function setupControls() {
   records.oxygen.forEach((o, i) => {
     const col = document.createElement('div');
     const bond = document.createElement('button');
     bond.textContent = 'O' + o;
     bond.setAttribute('aria-label', 'Isolate O' + o + ', both orbitals');
-    bond.onclick = () => preset(j => j % 6 === i);
+    bond.onclick = () => isolateOxygen(o);
     col.append(bond);
     for (const k of [i, i + 6]) {
       const b = document.createElement('button');
@@ -132,6 +138,7 @@ function setupControls() {
   }
   $('sites').onchange = render;
   $('reset').onclick = () => {
+    structure?.reset();
     selected = 0;
     $('sites').value = '10';
     preset(sets.both);
@@ -181,6 +188,7 @@ function drawChart() {
 
 function render() {
   const group = records.groups[$('sites').value];
+  structure?.update(active, group.sites);
   results = names.map((_, i) => sumTerms(group, i));
   drawChart();
   const r = results[selected];
@@ -229,6 +237,9 @@ async function start() {
   const response = await fetch('records.json');
   if (!response.ok) throw Error('Data unavailable');
   records = await response.json();
+  if (typeof makeStructure === 'function') {
+    structure = makeStructure(records, isolateOxygen);
+  }
   setupControls();
   $('loading').hidden = true;
   document.querySelector('.experiment').hidden = false;

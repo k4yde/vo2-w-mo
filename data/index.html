@@ -6,8 +6,9 @@
   <title>Research data · W- and Mo-doped VO₂ · Kay de la Haye</title>
   <meta name="description" content="Explore force cancellation in W- and Mo-doped VO₂, download the data for §§3.1–3.6 and reproduce the force comparisons from saved electronic matrices with v1.1.0.">
   <link rel="canonical" href="https://k4yde.github.io/vo2-w-mo/data/">
-  <link rel="stylesheet" href="style.css?v=1.1.0">
-  <script defer src="explore.js?v=1.1.0"></script>
+  <link rel="stylesheet" href="style.css?v=crystal1">
+  <script defer src="structure.js?v=crystal1"></script>
+  <script defer src="explore.js?v=crystal1"></script>
 </head>
 <body>
 <header>
@@ -43,7 +44,23 @@
         </select>
       </label>
     </div>
-    <p class="lead">The W target and hopping weights stay fixed. Select a row to see how replacing the magnitude or direction of each W response with its Mo counterpart changes the sum.</p>
+    <p class="lead figure-intro">Drag to rotate the structure. Select an oxygen to isolate its 2p and 2s contributions. Compare rows to exchange W and Mo response magnitudes or directions while keeping the W target and weights fixed.</p>
+    <div class="comparison">
+    <section id="structure" aria-label="Local structure around the dopant" hidden>
+      <div class="structure-head">
+        <strong>Local structure</strong>
+        <button type="button" id="home-view">↺ Reset view</button>
+      </div>
+      <div id="model">
+        <canvas id="crystal" tabindex="0" aria-label="Rotate the local structure with the arrow keys. Home resets the view. Select oxygen sites using the labelled buttons." aria-describedby="model-help"></canvas>
+        <div id="atom-labels"></div>
+      </div>
+      <div class="atom-key">
+        <span class="metal">W / Mo</span><span class="oxygen">Oxygen</span><span class="vanadium">Vanadium</span>
+      </div>
+      <div id="site-info" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+    </section>
+    <div class="graph">
     <div class="legend">
       <span><b class="near">⟶</b> Nearest V pair</span>
       <span><b class="other">⟵</b> Other V sites</span>
@@ -58,6 +75,9 @@
       <div id="rows"></div>
     </div>
     <div id="equation" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    </div>
+    <p class="hint" id="model-help">O9 is the oxygen at site 9 in the 96-atom cell. The gold atom at site 1 is W or Mo in separate calculations with the same starting geometry.</p>
     <div class="controls">
       <div class="tools">
         <strong>Bond contributions</strong>
@@ -73,8 +93,19 @@
         </div>
         <div id="bonds" role="group" aria-label="Include individual oxygen orbitals"></div>
       </div>
-      <p class="hint">Toggle any orbital above, or select an oxygen label to isolate that bond. Reset restores Fig. S6.1.</p>
+      <p class="hint">Toggle individual orbitals or choose an O label for both. All 12 restores all six bonds. Reset restores Fig. S6.1 and the starting view.</p>
     </div>
+    <details id="site-guide">
+      <summary>Which oxygen is which?</summary>
+      <p>Distances are measured from the dopant in the fixed M1 structure. O9 and O42 are the two apical sites. O68 and O29 both connect to the dimer partner, V88. Select a site below to see its contribution.</p>
+      <div id="site-table" class="scroll" tabindex="0"></div>
+      <p class="hint">The model shows the six closest oxygen atoms and their ten distinct V neighbours. The 31-site sum includes 21 more V atoms outside this view. The nine-site sum excludes V88. Sphere sizes are illustrative.</p>
+      <div class="resources">
+        <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/data/S1-structure.md">Cell and atom labels · Tables S1 and S4 ↗</a>
+        <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/repro/inputs/u34_W800/scf.in">W coordinates ↗</a>
+        <a href="https://github.com/k4yde/vo2-w-mo/blob/v1.1.0/repro/inputs/u34_Mo800/scf.in">Mo coordinates ↗</a>
+      </div>
+    </details>
     <details id="breakdown">
       <summary>See the contributions bond by bond</summary>
       <div class="scroll" id="terms" tabindex="0"></div>
