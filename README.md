@@ -18,7 +18,9 @@ The check derives 36 weights from the Mo and W electronic blocks before reading 
 
 de la Haye, K. (2027). *Similar single-bond force responses in W- and Mo-doped VO₂ — How cancellation amplifies small differences* (v1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25860006](https://doi.org/10.5281/zenodo.25860006)
 
-This DOI identifies the original preprint archive. Use **Cite this repository** for the paper. For the expanded data and code, specify [v1.1.0](https://github.com/k4yde/vo2-w-mo/releases/tag/v1.1.0) and see [all versions on Zenodo](https://doi.org/10.5281/zenodo.25860005).
+Use **Cite this repository** for the original paper. When reporting results from the expanded data and code, also cite **[v1.1.0 on Zenodo](https://doi.org/10.5281/zenodo.25890185)** (2 January 2027, DOI `10.5281/zenodo.25890185`).
+
+[GitHub release](https://github.com/k4yde/vo2-w-mo/releases/tag/v1.1.0) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25860005)
 
 ## Licenses
 
